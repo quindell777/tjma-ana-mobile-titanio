@@ -26,8 +26,8 @@ export function Mark({ size = 36, pulse, className }: MarkProps) {
   )
 }
 
-export function Dial({ state, className, size }: { state?: AnaState; className?: string; size: number }) {
-  return <Presence3D Scene={TitaniumScene} state={state} className={className} style={{ width: size, height: size }} fallback={<span className="grid size-full place-items-center"><Mark size={size * 0.5} /></span>} />
+export function Dial({ state, className, size }: { state?: AnaState; className?: string; size: number | string }) {
+  return <Presence3D Scene={TitaniumScene} state={state} className={className} style={{ width: size, height: size }} fallback={<span className="grid size-full place-items-center"><Mark size={typeof size === "number" ? size * 0.5 : 120} /></span>} />
 }
 
 /** Rótulo em caixa alta, espaçado e miúdo. */

@@ -3,10 +3,14 @@ import { Frame } from '../Frame'
 import { LoginFields } from '../kit'
 import { caps, Dial, Mark } from './brand'
 import { BASE } from './config'
+import { useWide } from '../useMedia'
+import { LoginDesk } from './Desk'
 
 /** Entrada m6: mostrador de titânio sobre metal escovado, campos de linha única. */
 export function Login() {
   useThemeClass('theme-m6', '#e4e3df')
+  const wide = useWide()
+  if (wide) return <MarkContext.Provider value={Mark}><Frame wide><LoginDesk /></Frame></MarkContext.Provider>
   return (
     <MarkContext.Provider value={Mark}>
       <Frame backdrop="linear-gradient(180deg,#e4e3df,#d3d2ce)">

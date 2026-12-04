@@ -1,9 +1,16 @@
 import { versionRoutes } from '../kit'
-import { Assistente } from './Assistente'
+import { useWide } from '../useMedia'
+import { Assistente as AssistenteMobile } from './Assistente'
 import { SEG } from './config'
-import { Home } from './Home'
+import { AssistenteDesk, HomeDesk, ToolDesk } from './Desk'
+import { Home as HomeMobile } from './Home'
 import { Login } from './Login'
 import { Shell } from './Shell'
 import { ToolPage } from './ToolPage'
 
-export const routesM6 = versionRoutes({ seg: SEG, Login, Shell, Home, Assistente, Tool: ToolPage })
+/* Abaixo de 768px: esqueleto de celular. A partir daí: abas no topo e layouts de tela larga. */
+const Home = () => (useWide() ? <HomeDesk /> : <HomeMobile />)
+const Assistente = () => (useWide() ? <AssistenteDesk /> : <AssistenteMobile />)
+const Tool = () => (useWide() ? <ToolDesk /> : <ToolPage />)
+
+export const routesM6 = versionRoutes({ seg: SEG, Login, Shell, Home, Assistente, Tool })
